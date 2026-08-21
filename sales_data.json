@@ -1,0 +1,471 @@
+{
+  "meta": {
+    "title": "Travel SIM Global Sales & Customer Analytics",
+    "version": "2.4.0",
+    "last_updated": "2026-08-08T18:00:00Z",
+    "currency": "USD",
+    "timeframe": "Last 90 Days"
+  },
+  "summary": {
+    "total_revenue": 1284534.99,
+    "revenue_growth": 18.4,
+    "total_orders": 34821,
+    "orders_growth": 14.2,
+    "total_customers": 24150,
+    "new_customers": 8940,
+    "returning_customers": 15210,
+    "avg_order_value": 36.88966399586457,
+    "aov_growth": 3.7,
+    "cac": 12.4,
+    "cac_change": -5.2,
+    "ltv": 148.5,
+    "ltv_cac_ratio": 11.97,
+    "conversion_rate": 3.84,
+    "net_profit_margin": 64.2
+  },
+  "time_series": [
+    {
+      "date": "2026-05-11",
+      "revenue": 11200,
+      "profit": 7168,
+      "orders": 310,
+      "new_customers": 72,
+      "returning_customers": 138,
+      "cac": 13.1,
+      "conversion_rate": 3.5
+    },
+    {
+      "date": "2026-05-18",
+      "revenue": 12450,
+      "profit": 7968,
+      "orders": 340,
+      "new_customers": 85,
+      "returning_customers": 145,
+      "cac": 12.8,
+      "conversion_rate": 3.6
+    },
+    {
+      "date": "2026-05-25",
+      "revenue": 11800,
+      "profit": 7552,
+      "orders": 325,
+      "new_customers": 78,
+      "returning_customers": 142,
+      "cac": 12.9,
+      "conversion_rate": 3.4
+    },
+    {
+      "date": "2026-06-01",
+      "revenue": 13900,
+      "profit": 8896,
+      "orders": 380,
+      "new_customers": 98,
+      "returning_customers": 160,
+      "cac": 12.5,
+      "conversion_rate": 3.8
+    },
+    {
+      "date": "2026-06-08",
+      "revenue": 14200,
+      "profit": 9088,
+      "orders": 395,
+      "new_customers": 105,
+      "returning_customers": 165,
+      "cac": 12.2,
+      "conversion_rate": 3.9
+    },
+    {
+      "date": "2026-06-15",
+      "revenue": 13600,
+      "profit": 8704,
+      "orders": 370,
+      "new_customers": 94,
+      "returning_customers": 158,
+      "cac": 12.4,
+      "conversion_rate": 3.7
+    },
+    {
+      "date": "2026-06-22",
+      "revenue": 15800,
+      "profit": 10112,
+      "orders": 430,
+      "new_customers": 115,
+      "returning_customers": 182,
+      "cac": 12.0,
+      "conversion_rate": 4.1
+    },
+    {
+      "date": "2026-06-29",
+      "revenue": 16400,
+      "profit": 10496,
+      "orders": 445,
+      "new_customers": 122,
+      "returning_customers": 190,
+      "cac": 11.9,
+      "conversion_rate": 4.2
+    },
+    {
+      "date": "2026-07-06",
+      "revenue": 17200,
+      "profit": 11008,
+      "orders": 465,
+      "new_customers": 130,
+      "returning_customers": 202,
+      "cac": 11.7,
+      "conversion_rate": 4.3
+    },
+    {
+      "date": "2026-07-13",
+      "revenue": 16800,
+      "profit": 10752,
+      "orders": 450,
+      "new_customers": 126,
+      "returning_customers": 198,
+      "cac": 11.8,
+      "conversion_rate": 4.1
+    },
+    {
+      "date": "2026-07-20",
+      "revenue": 18500,
+      "profit": 11840,
+      "orders": 495,
+      "new_customers": 142,
+      "returning_customers": 215,
+      "cac": 11.4,
+      "conversion_rate": 4.5
+    },
+    {
+      "date": "2026-07-27",
+      "revenue": 19200,
+      "profit": 12288,
+      "orders": 515,
+      "new_customers": 150,
+      "returning_customers": 224,
+      "cac": 11.2,
+      "conversion_rate": 4.6
+    },
+    {
+      "date": "2026-08-03",
+      "revenue": 20400,
+      "profit": 13056,
+      "orders": 540,
+      "new_customers": 162,
+      "returning_customers": 235,
+      "cac": 11.0,
+      "conversion_rate": 4.8
+    },
+    {
+      "date": "2026-08-08",
+      "revenue": 21800,
+      "profit": 13952,
+      "orders": 575,
+      "new_customers": 175,
+      "returning_customers": 248,
+      "cac": 10.8,
+      "conversion_rate": 5.0
+    }
+  ],
+  "regions": [
+    {
+      "id": "na",
+      "name": "North America",
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "revenue": 539490.0,
+      "share_pct": 42.0,
+      "growth": 22.5,
+      "orders": 14620,
+      "active_users": 10140,
+      "top_country": "United States",
+      "top_product": "USA Unlimited 15-Day Pass"
+    },
+    {
+      "id": "eu",
+      "name": "Europe Region",
+      "flag": "\ud83c\uddea\ud83c\uddfa",
+      "revenue": 398195.0,
+      "share_pct": 31.0,
+      "growth": 16.8,
+      "orders": 10790,
+      "active_users": 7480,
+      "top_country": "United Kingdom",
+      "top_product": "EuroPass 30 GB 30-Day"
+    },
+    {
+      "id": "apac",
+      "name": "Asia Pacific",
+      "flag": "\ud83c\uddef\ud83c\uddf5",
+      "revenue": 231210.0,
+      "share_pct": 18.0,
+      "growth": 28.4,
+      "orders": 6260,
+      "active_users": 4350,
+      "top_country": "Japan",
+      "top_product": "Asia Unlimited 10-Day"
+    },
+    {
+      "id": "latam",
+      "name": "Latin America",
+      "flag": "\ud83c\udde7\ud83c\uddf7",
+      "revenue": 77070.0,
+      "share_pct": 6.0,
+      "growth": 12.1,
+      "orders": 2090,
+      "active_users": 1450,
+      "top_country": "Brazil",
+      "top_product": "LATAM Explorer 5GB"
+    },
+    {
+      "id": "mea",
+      "name": "Middle East & Africa",
+      "flag": "\ud83c\udde6\ud83c\uddea",
+      "revenue": 38535.0,
+      "share_pct": 3.0,
+      "growth": 9.5,
+      "orders": 1060,
+      "active_users": 730,
+      "top_country": "United Arab Emirates",
+      "top_product": "Gulf Connect Pass"
+    }
+  ],
+  "top_users": [
+    {
+      "id": "usr-8891",
+      "name": "Alexander Wright",
+      "email": "alex.wright@techvoyage.io",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80",
+      "country": "United States",
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "total_spent": 4280.5,
+      "orders_count": 48,
+      "tier": "Platinum VIP",
+      "tier_color": "#FF7A00",
+      "last_active": "12 mins ago",
+      "favorite_plan": "Global Unlimited Annual"
+    },
+    {
+      "id": "usr-7412",
+      "name": "Sophia Martinez",
+      "email": "sophia.m@globalnomad.com",
+      "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80",
+      "country": "Spain",
+      "flag": "\ud83c\uddea\ud83c\uddf8",
+      "total_spent": 3650.0,
+      "orders_count": 41,
+      "tier": "Platinum VIP",
+      "tier_color": "#FF7A00",
+      "last_active": "1 hour ago",
+      "favorite_plan": "EuroPass 30 GB 30-Day"
+    },
+    {
+      "id": "usr-9320",
+      "name": "Hiroshi Tanaka",
+      "email": "h.tanaka@tokyomedia.jp",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
+      "country": "Japan",
+      "flag": "\ud83c\uddef\ud83c\uddf5",
+      "total_spent": 3120.25,
+      "orders_count": 35,
+      "tier": "Gold Elite",
+      "tier_color": "#FFAE00",
+      "last_active": "3 hours ago",
+      "favorite_plan": "Asia Pacific Max 50GB"
+    },
+    {
+      "id": "usr-5104",
+      "name": "Emma Watson-Smythe",
+      "email": "emma.ws@londonventure.co.uk",
+      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80",
+      "country": "United Kingdom",
+      "flag": "\ud83c\uddec\ud83c\udde7",
+      "total_spent": 2890.0,
+      "orders_count": 32,
+      "tier": "Gold Elite",
+      "tier_color": "#FFAE00",
+      "last_active": "30 mins ago",
+      "favorite_plan": "USA & Canada 20GB"
+    },
+    {
+      "id": "usr-6391",
+      "name": "Lukas Weber",
+      "email": "l.weber@berlinlogistics.de",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+      "country": "Germany",
+      "flag": "\ud83c\udde9\ud83c\uddea",
+      "total_spent": 2450.8,
+      "orders_count": 27,
+      "tier": "Silver Pro",
+      "tier_color": "#A0AEC0",
+      "last_active": "5 hours ago",
+      "favorite_plan": "Global Data Pass 10GB"
+    }
+  ],
+  "acquisition_channels": [
+    {
+      "channel": "Paid Search (Google/Bing)",
+      "share": 38.5,
+      "revenue": 494532,
+      "conversion": 4.8,
+      "cac": 14.2
+    },
+    {
+      "channel": "Organic Search (SEO)",
+      "share": 26.2,
+      "revenue": 336539,
+      "conversion": 3.6,
+      "cac": 4.1
+    },
+    {
+      "channel": "Social Media (IG/TikTok)",
+      "share": 18.4,
+      "revenue": 236348,
+      "conversion": 3.1,
+      "cac": 11.5
+    },
+    {
+      "channel": "Affiliates & Travel Partners",
+      "share": 11.1,
+      "revenue": 142579,
+      "conversion": 5.4,
+      "cac": 9.8
+    },
+    {
+      "channel": "Direct / Email Marketing",
+      "share": 5.8,
+      "revenue": 74502,
+      "conversion": 6.2,
+      "cac": 2.3
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "name": "USA Unlimited 15-Day eSIM",
+      "region": "North America",
+      "price": 29.99,
+      "sold": 8420,
+      "revenue": 252515.8
+    },
+    {
+      "id": "prod-2",
+      "name": "EuroPass 30 GB 30-Day eSIM",
+      "region": "Europe",
+      "price": 34.99,
+      "sold": 6890,
+      "revenue": 241081.1
+    },
+    {
+      "id": "prod-3",
+      "name": "Asia Pacific 10-Day Pass",
+      "region": "Asia Pacific",
+      "price": 24.99,
+      "sold": 5120,
+      "revenue": 127948.8
+    },
+    {
+      "id": "prod-4",
+      "name": "Global 1-Year Multi-Country",
+      "region": "Worldwide",
+      "price": 149.99,
+      "sold": 1850,
+      "revenue": 277481.5
+    },
+    {
+      "id": "prod-5",
+      "name": "Japan High-Speed 7-Day",
+      "region": "Asia Pacific",
+      "price": 19.99,
+      "sold": 4200,
+      "revenue": 83958.0
+    }
+  ],
+  "recent_orders": [
+    {
+      "id": "ORD-1967B3",
+      "customer": "Sophia Martinez",
+      "email": "sophia.martinez@live.io",
+      "region": "Europe",
+      "plan": "EuroPass 30 GB",
+      "amount": 34.99,
+      "status": "Completed",
+      "time": "Just now",
+      "channel": "API POST Stream"
+    },
+    {
+      "id": "ORD-94821",
+      "customer": "Chloe Bennett",
+      "email": "chloe.b@example.com",
+      "region": "North America",
+      "plan": "USA Unlimited 15-Day Pass",
+      "amount": 29.99,
+      "status": "Completed",
+      "time": "2 mins ago",
+      "channel": "Paid Search"
+    },
+    {
+      "id": "ORD-94820",
+      "customer": "Jean-Pierre Laurent",
+      "email": "jp.laurent@paris.fr",
+      "region": "Europe",
+      "plan": "EuroPass 30 GB 30-Day",
+      "amount": 34.99,
+      "status": "Completed",
+      "time": "6 mins ago",
+      "channel": "Organic Search"
+    },
+    {
+      "id": "ORD-94819",
+      "customer": "Liam O'Connor",
+      "email": "liam.oc@dublin.ie",
+      "region": "Europe",
+      "plan": "Global 1-Year Multi-Country",
+      "amount": 149.99,
+      "status": "Completed",
+      "time": "14 mins ago",
+      "channel": "Direct"
+    },
+    {
+      "id": "ORD-94818",
+      "customer": "Kaito Sato",
+      "email": "kaito.sato@kyoto.jp",
+      "region": "Asia Pacific",
+      "plan": "Japan High-Speed 7-Day",
+      "amount": 19.99,
+      "status": "Completed",
+      "time": "18 mins ago",
+      "channel": "Social Media"
+    },
+    {
+      "id": "ORD-94817",
+      "customer": "Gabriela Silva",
+      "email": "gabi.silva@rio.br",
+      "region": "Latin America",
+      "plan": "LATAM Explorer 5GB",
+      "amount": 22.5,
+      "status": "Processing",
+      "time": "25 mins ago",
+      "channel": "Affiliates"
+    },
+    {
+      "id": "ORD-94816",
+      "customer": "David Miller",
+      "email": "d.miller@austin.io",
+      "region": "North America",
+      "plan": "USA & Canada 20GB",
+      "amount": 39.99,
+      "status": "Completed",
+      "time": "32 mins ago",
+      "channel": "Paid Search"
+    },
+    {
+      "id": "ORD-94815",
+      "customer": "Amina Al-Mansoor",
+      "email": "amina.m@dubai.ae",
+      "region": "Middle East & Africa",
+      "plan": "Gulf Connect Pass",
+      "amount": 45.0,
+      "status": "Completed",
+      "time": "41 mins ago",
+      "channel": "Direct"
+    }
+  ]
+}

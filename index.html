@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-red">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Pulse - Simple Sales Analytics</title>
+  
+  <!-- Clean Design Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Chart.js for 2D Analytics Graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="theme-red">
+  <div id="app">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-container">
+        <div class="brand-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Sales Pulse</div>
+          <div class="brand-subtitle">Analytics Dashboard</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Dashboards</div>
+        <a class="nav-item active" href="#" data-view="overview">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+          </svg>
+          Overview
+        </a>
+        <a class="nav-item" href="#" data-view="revenue">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Revenue Trends
+        </a>
+        <a class="nav-item" href="#" data-view="acquisition">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          Acquisition
+        </a>
+        <a class="nav-item" href="#" data-view="regional">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2v1a2 2 0 002 2h2.37M14 9.018a8 8 0 11-8.982 8.982"/>
+          </svg>
+          Regions
+          <span class="nav-badge">5</span>
+        </a>
+
+        <div class="nav-section-title" style="margin-top: 16px;">Management</div>
+        <a class="nav-item" href="#" data-view="sync" id="sidebar-sync-trigger">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          Data Sync Center
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="live-status">
+          <div class="pulse-dot"></div>
+          Live Sync Active
+        </div>
+        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;" id="role-status-text">Mode: Viewer (Read-only)</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-wrapper">
+      <!-- Top Sticky Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1 class="page-title">Sales Analytics Overview</h1>
+          <div class="admin-badge" id="admin-badge">⚡ Admin Mode</div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Role Switcher -->
+          <div class="role-switcher" title="Switch View Mode">
+            <button class="role-btn active" data-role="viewer">
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+              Viewer
+            </button>
+            <button class="role-btn" data-role="admin">
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
+              Admin
+            </button>
+          </div>
+
+          <!-- Theme Switcher Pills -->
+          <div class="theme-selector" title="Switch Theme Palette">
+            <div class="theme-pill theme-pill-red active" data-theme="red" title="Soft Red"></div>
+            <div class="theme-pill theme-pill-blue" data-theme="blue" title="Light Blue"></div>
+            <div class="theme-pill theme-pill-orange" data-theme="orange" title="Light Orange"></div>
+          </div>
+
+          <!-- Search Input -->
+          <div style="position: relative;">
+            <input type="text" id="search-input" placeholder="Search orders, users, regions..." style="padding: 8px 14px 8px 36px; border-radius: var(--radius-md); border: 1px solid var(--border-light); font-size: 13px; outline: none; width: 200px; background: var(--bg-surface);">
+            <svg style="position: absolute; left: 10px; top: 10px; color: var(--text-light);" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+
+          <!-- Sync Data Button (Admin Only) -->
+          <button class="btn btn-outline-theme" id="sync-data-btn" style="display: none;">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Sync Data
+          </button>
+
+          <!-- Date Range Calendar Trigger -->
+          <div class="date-picker-container">
+            <div class="date-picker-trigger" id="date-picker-trigger">
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span id="date-range-text">Jul 9, 2026 - Aug 8, 2026</span>
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+
+            <!-- Calendar Popover Menu -->
+            <div class="calendar-popover" id="calendar-popover">
+              <div class="calendar-sidebar">
+                <button class="calendar-preset-btn" data-preset="today">Today</button>
+                <button class="calendar-preset-btn" data-preset="last7">Last 7 Days</button>
+                <button class="calendar-preset-btn active" data-preset="last30">Last 30 Days</button>
+                <button class="calendar-preset-btn" data-preset="last90">Last 90 Days</button>
+                <button class="calendar-preset-btn" data-preset="ytd">Year to Date</button>
+              </div>
+
+              <div style="flex:1; display: flex; flex-direction: column;">
+                <div class="calendar-main">
+                  <div class="calendar-header">
+                    <button class="calendar-nav-btn" id="calendar-prev-month">&lt;</button>
+                    <div class="calendar-month-title" id="calendar-month-title">August 2026</div>
+                    <button class="calendar-nav-btn" id="calendar-next-month">&gt;</button>
+                  </div>
+
+                  <div class="calendar-grid" id="calendar-grid">
+                    <div class="calendar-day-head">Su</div>
+                    <div class="calendar-day-head">Mo</div>
+                    <div class="calendar-day-head">Tu</div>
+                    <div class="calendar-day-head">We</div>
+                    <div class="calendar-day-head">Th</div>
+                    <div class="calendar-day-head">Fr</div>
+                    <div class="calendar-day-head">Sa</div>
+                  </div>
+                </div>
+
+                <div class="calendar-footer">
+                  <span style="font-size: 12px; color: var(--text-muted);">Select custom date range</span>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="btn" id="calendar-cancel-btn">Cancel</button>
+                    <button class="btn btn-primary" id="calendar-apply-btn">Apply Range</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Workspace Panes -->
+      <div class="dashboard-content">
+        <!-- View 1: Overview Pane (Default) -->
+        <div class="view-pane active" id="view-overview">
+          <!-- KPI Summary Cards Row -->
+          <section class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Gross Revenue</span>
+                <div class="kpi-icon-wrapper">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value" id="kpi-revenue">$1,284,500.00</div>
+              <div class="kpi-meta">
+                <span class="badge-growth positive" id="kpi-revenue-growth">+18.4% vs prev</span>
+                <span class="kpi-subtext">net margin 64.2%</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Orders</span>
+                <div class="kpi-icon-wrapper">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value" id="kpi-orders">34,820</div>
+              <div class="kpi-meta">
+                <span class="badge-growth positive" id="kpi-orders-growth">+14.2% volume</span>
+                <span class="kpi-subtext">eSIM activations</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Avg Order Value (AOV)</span>
+                <div class="kpi-icon-wrapper">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value" id="kpi-aov">$36.89</div>
+              <div class="kpi-meta">
+                <span class="badge-growth positive">+3.7%</span>
+                <span class="kpi-subtext">per user checkout</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">CAC vs LTV</span>
+                <div class="kpi-icon-wrapper">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value" id="kpi-cac">$12.40</div>
+              <div class="kpi-meta">
+                <span class="badge-growth positive" id="kpi-ltv">LTV: $148.50 (11.97x)</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Simple 2D Analytics Charts Row -->
+          <section class="charts-grid-top">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Revenue & Net Profit Trajectory</h3>
+                  <span class="card-subtitle">Time series timeline analysis</span>
+                </div>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="revenueTrendChart"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Regional Revenue Share</h3>
+                  <span class="card-subtitle">Geographical distribution</span>
+                </div>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="regionBreakdownChart"></canvas>
+              </div>
+            </div>
+          </section>
+
+          <!-- Floating Widgets Row -->
+          <section class="floating-widgets-grid">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Top Performing Regions</h3>
+                  <span class="card-subtitle">Ranked sales volume</span>
+                </div>
+              </div>
+              <div id="top-regions-container"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Top VIP Customers</h3>
+                  <span class="card-subtitle">Highest spending subscribers</span>
+                </div>
+              </div>
+              <div id="top-users-container"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Recent Transactions Feed</h3>
+                  <span class="card-subtitle">Live order feed</span>
+                </div>
+              </div>
+              <div id="recent-orders-container"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- View 2: Revenue Trends Focused Tab -->
+        <div class="view-pane" id="view-revenue">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Deep Revenue Trends & Financial Breakdown</h3>
+                <span class="card-subtitle">Gross revenue trajectory vs net profit margins</span>
+              </div>
+            </div>
+            <div class="chart-wrapper" style="height: 380px;">
+              <canvas id="revenueTrendChartSecondary"></canvas>
+            </div>
+          </section>
+        </div>
+
+        <!-- View 3: Acquisition Focused Tab -->
+        <div class="view-pane" id="view-acquisition">
+          <section class="charts-grid-bottom">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Customer Acquisition & Funnel</h3>
+                  <span class="card-subtitle">New vs returning customer volume</span>
+                </div>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="acquisitionChartTab"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Marketing Channel Contribution</h3>
+                  <span class="card-subtitle">Revenue generated per marketing source</span>
+                </div>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="channelChartTab"></canvas>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- View 4: Regional Breakdown Focused Tab -->
+        <div class="view-pane" id="view-regional">
+          <section class="charts-grid-top">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Regional Performance Summary</h3>
+                  <span class="card-subtitle">Top global market revenue and order count breakdown</span>
+                </div>
+              </div>
+              <div id="top-regions-container-tab"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Market Share Distribution</h3>
+                  <span class="card-subtitle">Percentage breakdown by territory</span>
+                </div>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="regionBreakdownChartTab"></canvas>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Admin Security PIN Verification Modal -->
+  <div class="modal-overlay" id="pin-modal">
+    <div class="modal-card" id="pin-modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary-accent);">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          Admin Security Passcode
+        </div>
+        <button class="modal-close" id="pin-modal-close">&times;</button>
+      </div>
+
+      <div class="modal-body" style="text-align: center; padding: 28px 24px;">
+        <p style="font-size: 13px; color: var(--text-dark); font-weight: 700;">Enter 4-Digit Security Passcode</p>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Default PIN: <strong style="color: var(--primary-accent);">8888</strong></p>
+
+        <div class="pin-inputs-row">
+          <input type="password" class="pin-digit-input" maxlength="1" autofocus>
+          <input type="password" class="pin-digit-input" maxlength="1">
+          <input type="password" class="pin-digit-input" maxlength="1">
+          <input type="password" class="pin-digit-input" maxlength="1">
+        </div>
+      </div>
+
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button class="btn" id="pin-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" id="pin-submit-btn">Verify PIN & Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Sync Center Modal (Admin Only) -->
+  <div class="modal-overlay" id="sync-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary-accent);">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          Data Integration & Sync Center (Admin)
+        </div>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+
+      <div class="modal-tabs">
+        <div class="modal-tab active" data-tab="upload">Upload Local JSON File</div>
+        <div class="modal-tab" data-tab="stream">Real-Time Simulation Stream</div>
+        <div class="modal-tab" data-tab="editor">VS Code JSON Editor</div>
+        <div class="modal-tab" data-tab="security">Security PIN Setting</div>
+      </div>
+
+      <div class="modal-body">
+        <div class="tab-pane active" id="tab-upload">
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+            Drag and drop your local custom sales data file (`.json`) or click to browse. The dashboard will instantly update all metrics, graphs, regions, and customer lists.
+          </p>
+          <div class="drop-zone" id="json-drop-zone">
+            <svg class="drop-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+            </svg>
+            <div style="font-weight: 700; font-size: 14px; color: var(--text-dark);">Drop your sales_data.json here</div>
+            <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">Supports `.json` format up to 50MB</div>
+            <input type="file" id="json-file-input" accept=".json" style="display: none;">
+          </div>
+        </div>
+
+        <div class="tab-pane" id="tab-stream">
+          <div class="switch-row">
+            <div>
+              <div style="font-weight: 700; color: var(--text-dark);">Live Sales Streaming Simulation</div>
+              <div style="font-size: 12px; color: var(--text-muted);">Pushes live order events every 3.5 seconds into the dashboard state.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="live-sim-switch">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="tab-editor">
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+            Inspect or edit raw active JSON dataset structure directly:
+          </p>
+          <textarea class="json-editor" id="raw-json-editor" spellcheck="false"></textarea>
+        </div>
+
+        <!-- Security PIN Setting Tab -->
+        <div class="tab-pane" id="tab-security">
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+            Update Administrator Security Passcode for this browser instance.
+          </p>
+          <div style="max-width: 320px; display: flex; flex-direction: column; gap: 12px;">
+            <label style="font-size: 12px; font-weight: 700; color: var(--text-dark);">New 4-Digit Security PIN</label>
+            <input type="password" id="new-pin-input" placeholder="e.g. 9999" maxlength="4" style="padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-light); font-size: 14px; outline: none;">
+            <button class="btn btn-primary" id="update-pin-btn" style="width: fit-content;">Save New PIN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn" id="export-json-btn">Export Dataset as JSON</button>
+        <button class="btn btn-primary" id="save-json-btn">Apply & Sync Data</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Modules -->
+  <script src="js/calendar.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
